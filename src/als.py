@@ -41,6 +41,8 @@ indexed = ratings.join(user_ids, on="user_id", how="inner") \
 training = indexed.sample(False, 0.8, seed=42)
 test = indexed.subtract(training)
 
+training_rdd, test_rdd = indexed.randomSplit([0.8, 0.2], seed=42)
+
 # 构建并训练 ALS 模型
 als = ALS(
     maxIter=10,
@@ -68,7 +70,7 @@ evaluator = RegressionEvaluator(
     predictionCol="prediction"
 )
 rmse = evaluator.evaluate(predictions)
-print(f"📉 RMSE = {rmse:.3f}")
+print(f"📉ALS  RMSE = {rmse:.3f}")
 
 # 每位用户推荐 3 个商品
 user_recs = model.recommendForAllUsers(3)
@@ -77,7 +79,7 @@ user_recs.show(truncate=False)
 
 # 推荐流程计时结束
 end_time = time.time()
-print(f"⏱️ ALS 推荐流程耗时：{end_time - start_time:.2f} 秒")
+print(f"⏱️ ALS recommendation time cost：{end_time - start_time:.2f} Seconds")
 
 # 扁平化推荐结果
 exploded = user_recs.select("userIndex", explode("recommendations").alias("rec"))
