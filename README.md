@@ -8,7 +8,7 @@ Originally developed in [susie682/Recommendation_Algorithm](https://github.com/s
 
 I wrote the Spark pipeline in `src/`:
 
-- **Data cleaning** (`data_cleaning.py`, `check_cleaning_data.py`): reads the raw ratings from HDFS, removes invalid rows, and maps user and product IDs to integer indexes for Spark ML.
+- **Data preparation** (`data_cleaning.py`, `check_cleaning_data.py`): cuts smaller working datasets from the cleaned ratings in HDFS and maps user and product IDs to integer indexes for Spark ML.
 - **ALS recommender** (`als.py`, `test.py`): trains Spark ML's ALS model on the cleaned data, evaluates it with RMSE, and produces top N recommendations per user.
 - **Matrix factorisation baseline** (`run_svd_from_cleaned_data.py`, `test_svd.py`): trains the RDD-based MLlib factorisation model on the same data so the two approaches can be compared on RMSE and run time.
 
